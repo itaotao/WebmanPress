@@ -1,0 +1,21 @@
+{
+    "name": "webmanpress/webmanpress",
+    "type": "project",
+    "description": "WebmanPress - WordPress简化版内容管理系统",
+    "keywords": ["webman", "wordpress", "cms"],
+    "homepage": "https://webmanpress.com",
+    "license": "MIT",
+    "require": {
+        "workerman/webman": "^2.2",
+        "webman/database": "^1.0",
+        "monolog/monolog": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "app\\": "app/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

@@ -1,0 +1,271 @@
+<?php
+$currentPage = 'page-new';
+?>
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>添加页面 - WebmanPress 后台管理</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- SimpleMDE CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simplemde@1.11.2/dist/simplemde.min.css">
+
+    <!-- 公共样式 -->
+    <?php include __DIR__ . '/components/styles.php'; ?>
+
+    <style>
+        /* 页面头部样式 */
+        .page-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1d2327;
+            margin: 20px 20px 25px 20px;
+        }
+
+        /* 主容器布局 */
+        .editor-container {
+            display: flex;
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        .editor-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .editor-sidebar {
+            width: 320px;
+            flex-shrink: 0;
+        }
+
+        /* 卡片样式 */
+        .wp-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .wp-card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #f0f0f1;
+            background: #fafafa;
+        }
+
+        .wp-card-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+            color: #1d2327;
+        }
+
+        .wp-card-body {
+            padding: 20px;
+        }
+
+        /* 标题输入框 */
+        #post_title {
+            font-size: 18px;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            width: 100%;
+            margin-bottom: 20px;
+            transition: border-color 0.2s ease;
+        }
+
+        #post_title:focus {
+            outline: none;
+            border-color: #2271b1;
+        }
+
+        /* SimpleMDE 编辑器样式 */
+        .CodeMirror {
+            min-height: 400px;
+        }
+
+        /* 侧边栏样式 */
+        .meta-box {
+            margin-bottom: 15px;
+        }
+
+        .meta-box label {
+            display: block;
+            font-weight: 600;
+            color: #1d2327;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2271b1;
+        }
+
+        .meta-box select,
+        .meta-box input[type="text"] {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #dcdcde;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .meta-box select:focus,
+        .meta-box input[type="text"]:focus {
+            outline: none;
+            border-color: #2271b1;
+        }
+
+        /* 发布按钮 */
+        .publish-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #2271b1 0%, #135e96 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .publish-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(34, 113, 177, 0.4);
+        }
+
+        /* 摘要编辑器 */
+        #post_excerpt {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dcdcde;
+            border-radius: 8px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        #post_excerpt:focus {
+            outline: none;
+            border-color: #2271b1;
+        }
+
+        /* 移动端适配 */
+        @media screen and (max-width: 960px) {
+            .editor-container {
+                flex-direction: column;
+            }
+
+            .editor-sidebar {
+                width: 100%;
+            }
+
+            .page-title {
+                font-size: 22px;
+                margin: 15px 15px 20px 15px;
+            }
+
+            .editor-container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <?php
+    include __DIR__ . '/components/header.php';
+    include __DIR__ . '/components/sidebar.php';
+    ?>
+
+    <!-- 主内容 -->
+    <div id="wpcontent">
+        <h1 class="page-title">添加页面</h1>
+
+        <form method="post" action="/admin/page/new">
+            <div class="editor-container">
+                <!-- 主编辑区 -->
+                <div class="editor-main">
+                    <div class="wp-card">
+                        <div class="wp-card-body">
+                            <!-- 标题 -->
+                            <input type="text" id="post_title" name="post_title" required placeholder="输入页面标题">
+
+                            <!-- 内容 -->
+                            <textarea id="post_content" name="post_content" placeholder="在此处写内容..."></textarea>
+
+                            <!-- 摘要 -->
+                            <div class="mt-4">
+                                <label class="form-label fw-bold mb-2">摘要</label>
+                                <textarea id="post_excerpt" name="post_excerpt" placeholder="输入页面摘要（可选）"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 侧边栏 -->
+                <div class="editor-sidebar">
+                    <!-- 发布面板 -->
+                    <div class="wp-card">
+                        <div class="wp-card-header">
+                            <h3>发布</h3>
+                        </div>
+                        <div class="wp-card-body">
+                            <div class="meta-box">
+                                <label>状态</label>
+                                <select name="post_status">
+                                    <option value="publish">已发布</option>
+                                    <option value="draft">草稿</option>
+                                    <option value="pending">待审核</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="publish-btn">
+                                <i class="bi bi-check-lg"></i> 发布
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <?php include __DIR__ . '/components/footer.php'; ?>
+    <?php include __DIR__ . '/components/scripts.php'; ?>
+
+    <!-- SimpleMDE JS -->
+    <script src="https://cdn.jsdelivr.net/npm/simplemde@1.11.2/dist/simplemde.min.js"></script>
+    <script>
+        // 初始化 SimpleMDE 编辑器
+        var simplemde = new SimpleMDE({
+            element: document.getElementById("post_content"),
+            spellChecker: false,
+            status: ["lines", "words", "cursor"],
+            toolbar: [
+                "bold", "italic", "heading", "|",
+                "quote", "unordered-list", "ordered-list", "|",
+                "link", "image", "code", "table", "|",
+                "preview", "side-by-side", "fullscreen", "|",
+                "guide"
+            ]
+        });
+
+        // 表单提交验证
+        document.querySelector('form').addEventListener('submit', function(e) {
+            var content = simplemde.value();
+            if (!content.trim()) {
+                e.preventDefault();
+                alert('请输入页面内容！');
+                // 聚焦到编辑器
+                simplemde.codemirror.focus();
+            }
+        });
+    </script>
+</body>
+
+</html>

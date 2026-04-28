@@ -1,0 +1,43 @@
+# Composer
+/vendor/
+composer.phar
+
+# Runtime files
+/runtime/
+*.log
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Logs
+*.log
+
+# Cache
+*.cache
+.phpunit/
+
+# Test
+phpunit.xml
+.phpunit.result.cache
+
+# Node (if any)
+node_modules/
+npm-debug.log
+yarn-error.log
